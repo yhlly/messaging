@@ -1,0 +1,97 @@
+MESSAGING SYSTEM - SOURCE FILE MANIFEST
+========================================
+
+Name: ResponseCode.java
+Purpose: Enum defining possible response codes for message sending operations
+Java Pattern of Principle Included: Single Responsibility
+
+Name: Response.java
+Purpose: Class representing the response from a message sending operation, including status code, message, and cost
+Java Pattern of Principle Included: Single Responsibility
+
+Name: User.java
+Purpose: Class representing a user with contact details (email, phone, postal address) and validation logic
+Java Pattern of Principle Included: Single Responsibility, Open/Closed Principle (can be extended)
+
+Name: Message.java
+Purpose: Interface defining the contract for message objects to be sent through the system
+Java Pattern of Principle Included: Single Responsibility, Open/Closed Principle (open for extension)
+
+Name: MessageType.java
+Purpose: Enum defining the types of messages (SMS, EMAIL, POSTAL) that can be sent
+Java Pattern of Principle Included: Single Responsibility
+
+Name: ConcreteMessage.java
+Purpose: Concrete implementation of the Message interface
+Java Pattern of Principle Included: Open/Closed Principle, Single Responsibility
+
+Name: MessageSender.java
+Purpose: Interface implementing the Chain of Responsibility pattern for message senders
+Java Pattern of Principle Included: Chain of Responsibility, Single Responsibility, Open/Closed Principle
+
+Name: AbstractMessageSender.java
+Purpose: Abstract base class implementing the chain logic and failure simulation for message senders
+Java Pattern of Principle Included: Chain of Responsibility, Single Responsibility, Open/Closed Principle, Template Method Pattern
+
+Name: SMSMessageSender.java
+Purpose: Concrete implementation for sending SMS messages via various providers
+Java Pattern of Principle Included: Chain of Responsibility, Single Responsibility, Open/Closed Principle
+
+Name: EmailMessageSender.java
+Purpose: Concrete implementation for sending email messages via various providers
+Java Pattern of Principle Included: Chain of Responsibility, Single Responsibility, Open/Closed Principle
+
+Name: PostalMessageSender.java
+Purpose: Concrete implementation for sending postal/physical mail messages
+Java Pattern of Principle Included: Chain of Responsibility, Single Responsibility, Open/Closed Principle
+
+Name: MessageSenderFactory.java
+Purpose: Factory class creating MessageSender instances with optional caching support
+Java Pattern of Principle Included: Factory Pattern, Single Responsibility, Open/Closed Principle
+
+Name: MessagingFacade.java
+Purpose: Facade providing a simplified unified interface to the complex messaging subsystem with chain of responsibility
+Java Pattern of Principle Included: Facade Pattern, Single Responsibility, Open/Closed Principle
+
+Name: Main.java (in main package)
+Purpose: Entry point demonstrating all features including user creation with validation, message sending through all types, and error handling
+Java Pattern of Principle Included: All patterns demonstrated (Factory, Facade, Chain of Responsibility, Single Responsibility, Open/Closed)
+
+OO PATTERNS AND PRINCIPLES COVERAGE
+====================================
+
+Factory Pattern:
+- Implemented in: MessageSenderFactory.java
+- Purpose: Centralized creation of different MessageSender implementations with optional caching
+- Benefit: Decouples client code from concrete sender implementations
+
+Facade Pattern:
+- Implemented in: MessagingFacade.java
+- Purpose: Provides simplified interface to complex messaging subsystem
+- Benefit: Hides complexity of message routing and chain of responsibility
+
+Chain of Responsibility Pattern:
+- Implemented in: MessageSender.java, AbstractMessageSender.java, and all concrete sender classes
+- Purpose: Allows messages to pass through a chain of senders, each attempting to handle or forward the message
+- Benefit: Flexible message routing with fallback options and failure handling
+
+Single Responsibility Principle:
+- Every class has a single, well-defined responsibility
+- Examples:
+  * ResponseCode: Only defines response codes
+  * Response: Only holds response data
+  * User: Only manages user contact information
+  * MessageSender implementations: Each only handles one type of message
+  * MessageSenderFactory: Only creates senders
+  * MessagingFacade: Only orchestrates the messaging system
+
+Open/Closed Principle:
+- Classes are open for extension but closed for modification
+- Examples:
+  * New message sender types can be added by extending AbstractMessageSender without modifying existing code
+  * New message types can be added to MessageType enum
+  * New response codes can be added to ResponseCode enum
+  * The Message interface allows for new implementations without modification
+
+========================================
+END OF MANIFEST
